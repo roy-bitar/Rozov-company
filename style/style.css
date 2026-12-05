@@ -1,0 +1,1029 @@
+/* استيراد خط Cairo وخط Sekuya من Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Sekuya&display=swap');
+
+/* استيراد خط Almarai بالإضافة لخطوط أخرى */
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@200..1000&family=Sekuya&display=swap');
+
+:root {
+    /* متغير رئيسي للون المستخدم بالموقع */
+    --main-color: #D5B988;
+}
+
+* {
+    /* إزالة المسافات الداخلية الافتراضية */
+    padding: 0;
+
+    /* إزالة المسافات الخارجية الافتراضية */
+    margin: 0;
+
+    /* يجعل الـ padding والـ border ضمن حجم العنصر */
+    box-sizing: border-box;
+}
+
+html {
+    /* اتجاه الصفحة من اليسار لليمين */
+    direction: ltr;
+
+    /* يجعل الانتقال بين الأقسام سلس */
+    scroll-behavior: smooth;
+}
+
+body {
+    /* تحديد خط الصفحة بالكامل */
+    font-family: cairo;
+    height: 3000px;
+}
+
+ul {
+    /* إزالة النقاط الافتراضية من القوائم */
+    list-style: none;
+}
+
+a {
+    /* إزالة الخط تحت الروابط */
+    text-decoration: none;
+}
+
+.container {
+    /* مسافة داخلية من اليسار */
+    padding-left: 15px;
+
+    /* مسافة داخلية من اليمين */
+    padding-right: 15px;
+
+    /* توسيط العنصر أفقياً */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* تنسيق الشاشات الصغيرة */
+@media (max-width:768px) {
+    .container {
+        /* جعل العرض كامل الشاشة */
+        width: 100%;
+    }
+}
+
+/* تنسيق الأجهزة المتوسطة */
+@media (min-width:768px) and (max-width:991px) {
+    .container {
+        /* عرض ثابت للأجهزة المتوسطة */
+        width: 750px;
+    }
+}
+
+/* تنسيق الشاشات الكبيرة */
+@media (min-width:992px) and (max-width:1199px) {
+    .container {
+        /* عرض مناسب للشاشات الكبيرة */
+        width: 970px;
+    }
+}
+
+/* تنسيق الشاشات الأكبر */
+@media (min-width:1200px) {
+    .container {
+        /* عرض أكبر للشاشات الكبيرة جداً */
+        width: 1170px;
+    }
+}
+
+/* start header style */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    /* لون خلفية الهيدر */
+    background-color: black;
+
+    /* ارتفاع الهيدر */
+    height: 120px;
+
+    /* خط سفلي للهيدر */
+    border-bottom: 1px solid rgb(255, 255, 255);
+
+}
+
+header .container {
+
+    /* ترتيب العناصر بجانب بعضها */
+    display: flex;
+
+    /* توزيع العناصر مع فراغ بينهم */
+    justify-content: space-between;
+
+    /* توسيط العناصر عمودياً */
+    align-items: center;
+
+    /* جعل العنصر مرجع للعناصر المطلقة */
+    position: relative;
+
+    /* لون خلفية الكونتينر */
+    background-color: rgb(0, 0, 0);
+
+    /* ارتفاع الكونتينر */
+    height: 80px;
+
+}
+
+header .container img {
+
+    /* عرض الشعار */
+    width: 70px;
+
+    /* مسافة من الأعلى */
+    margin-top: 30px;
+
+}
+
+header .container nav {
+
+    /* أخذ مساحة متبقية */
+    flex: 1;
+
+    /* استخدام Flexbox */
+    display: flex;
+
+    /* توسيط أفقي */
+    justify-content: center;
+
+    /* توسيط عمودي */
+    align-items: center;
+}
+
+/* تعديل الناف بار بالموبايل */
+@media(max-width:768px) {
+    header .container nav {
+
+        /* نقل العناصر لليمين */
+        justify-content: end;
+    }
+}
+
+header .container nav ul {
+
+    /* عرض العناصر بجانب بعضها */
+    display: flex;
+}
+
+/* إخفاء القائمة بالموبايل */
+@media(max-width:768px) {
+    header .container nav ul {
+        display: none;
+    }
+}
+
+/* إخفاء زر القائمة بالشاشات الكبيرة */
+@media(min-width:768px) {
+    .nav-tog {
+
+        display: none
+    }
+}
+
+.nav-tog {
+
+    /* لون أيقونة القائمة */
+    color: white;
+
+}
+
+/* عند تمرير الماوس على زر القائمة */
+.nav-tog:hover+ul {
+
+    /* إظهار القائمة */
+    display: flex;
+
+    /* ترتيب العناصر عمودياً */
+    flex-direction: column;
+
+    /* وضع مطلق بالنسبة للأب */
+    position: absolute;
+
+    /* أسفل العنصر مباشرة */
+    top: 100%;
+
+    /* محاذاة لليسار */
+    left: 0;
+
+    /* لون الخلفية */
+    background-color: #D5B988;
+
+    /* عرض كامل */
+    width: 100%;
+
+    /* توسيط النص */
+    text-align: center;
+
+    /* انتقال سلس */
+    transition: 0.3s;
+}
+
+header .container nav ul li a {
+
+    /* جعل الرابط block */
+    display: block;
+
+    /* مسافة داخلية */
+    padding: 15px 7px;
+
+    /* مسافة خارجية */
+    margin: 5px;
+
+    /* سماكة الخط */
+    font-weight: 700px;
+
+    /* حجم الخط */
+    font-size: 19px;
+
+    /* لون النص */
+    color: #E8E5DB;
+
+    /* تأثير سلس */
+    transition: 0.3s;
+
+}
+
+/* إضافة حدود للروابط بالموبايل */
+@media(max-width:768px) {
+    header .container nav ul li a {
+
+        /* خط أسفل كل رابط */
+        border-bottom: 1px solid #7E1425;
+    }
+}
+
+/* الرابط النشط أو عند المرور عليه */
+header .container nav ul li a.active,
+header .container nav ul li a:hover {
+
+    /* تغيير لون النص */
+    color: #D5B988;
+
+    /* تغيير الخلفية */
+    background-color: #7E1425;
+}
+
+header .container .social {
+
+    /* ترتيب الأيقونات بجانب بعضها */
+    display: flex;
+
+    /* توزيع متساوي */
+    justify-content: space-between;
+}
+
+/* إخفاء السوشال بالموبايل */
+@media(max-width:768px) {
+    header .container .social {
+        display: none;
+    }
+}
+
+.container .social i {
+
+    /* مسافة خارجية */
+    margin: 5px;
+
+    /* حجم الخط */
+    font: 17px;
+
+    /* استخدام flex */
+    display: flex;
+
+    /* عرض الدائرة */
+    width: 35px;
+
+    /* ارتفاع الدائرة */
+    height: 35px;
+
+    /* لون الخلفية */
+    background-color: #E8E5DB;
+
+    /* لون الأيقونة */
+    color: ;
+
+    /* توسيط أفقي */
+    justify-content: center;
+
+    /* توسيط عمودي */
+    align-items: center;
+
+    /* انتقال سلس */
+    transition: 0.3s;
+
+    /* تغيير شكل المؤشر */
+    cursor: pointer;
+
+    /* جعل العنصر دائري */
+    border-radius: 50%;
+
+}
+
+/* تأثير عند المرور على الأيقونات */
+.container .social i:hover {
+
+    /* تكبير العنصر */
+    scale: 1.1;
+
+    /* تغيير الخلفية */
+    background-color: #7E1425;
+}
+
+/* end header style */
+
+/* start hero section */
+.hero {
+
+    /* لون خلفية القسم */
+    background-image:
+        url("../images/42258bd5-6a5f-4d74-b050-bda8718c2963.png");
+    /* background-color: black; */
+
+    background-size: cover;
+    background-position: center;
+
+    /* ارتفاع كامل الشاشة */
+    height: ;
+    ;
+}
+
+.hero .container {
+
+    /* ترتيب العناصر بجانب بعضها */
+    display: flex;
+
+    /* توزيع العناصر */
+    justify-content: space-between;
+
+    /* توسيط عمودي */
+    align-items: center;
+
+}
+
+/* ترتيب العناصر بالموبايل */
+@media(max-width:768px) {
+    .hero .container {
+        height: 90vh;
+        /* جعل العناصر فوق بعض مع عكس الترتيب */
+        flex-direction: column-reverse;
+        background-color: black;
+    }
+}
+
+.hero .container .hero-img img {
+
+    /* عرض الصورة */
+    width: 300px;
+
+    /* تمركز الخلفية */
+    background-position: center;
+
+    /* تثبيت الخلفية */
+    background-attachment: fixed;
+}
+
+/* تكبير الصورة بالموبايل */
+@media(max-width:768px) {
+    .hero .container .hero-img img {
+        width: 350px;
+    }
+}
+
+.hero .container .hero-title {
+
+    /* لون العنوان */
+    color: var(--main-color);
+
+    /* حجم الخط */
+    font-size: 45px;
+
+    /* سماكة الخط */
+    font-weight: 800;
+
+    /* نوع الخط */
+    font-family: almarai;
+
+}
+
+/* تنسيق العنوان بالموبايل */
+@media(max-width:768px) {
+    .hero .container .hero-title {
+
+        /* تصغير الخط */
+        font-size: 40px;
+
+        /* توسيط النص */
+        text-align: center;
+    }
+}
+
+.hero .container .hero-info {
+
+    /* لون النص */
+    color: black;
+}
+
+.hero .container .hero-info h2 {
+
+    /* لون النص */
+    color: #ccc;
+
+    /* حجم الخط */
+    font-size: 30px;
+
+    /* مسافة سفلية */
+    margin-bottom: 20px;
+}
+
+.hero .container .hero-info p {
+
+    /* لون الفقرة */
+    color: #ccc;
+
+    /* حجم الخط */
+    font-size: 18px;
+
+    /* تباعد الأسطر */
+    line-height: 1.8;
+
+    /* مسافة سفلية */
+    margin-bottom: 20px;
+
+    /* عرض الفقرة */
+    width: 90%;
+}
+
+/* تنسيقات الموبايل */
+@media(max-width:768px) {
+    .hero .container .hero-title {
+        font-size: 40px;
+        text-align: center;
+    }
+
+    .hero .container .hero-info h2 {
+
+        /* تصغير العنوان */
+        font-size: 25px;
+
+        /* توسيط النص */
+        text-align: center;
+    }
+
+    .hero .container .hero-info p {
+
+        /* تكبير الخط */
+        font-size: 25px;
+
+        /* عرض كامل */
+        width: 100%;
+
+        /* تباعد الأسطر */
+        line-height: 1.5;
+
+        /* توسيط النص */
+        text-align: center;
+    }
+}
+
+.hero .container .social {
+
+    /* عرض الأيقونات بجانب بعضها */
+    display: flex;
+
+}
+
+.hero .container .social .i {
+
+    /* مسافة خارجية */
+    margin: 5px;
+
+    /* حجم الخط */
+    font: 17px;
+
+    /* استخدام flex */
+    display: flex;
+
+    /* العرض */
+    width: 35px;
+
+    /* الارتفاع */
+    height: 35px;
+
+    /* الخلفية */
+    background-color: #E8E5DB;
+
+    /* لون النص */
+    color: ;
+
+    /* توسيط أفقي */
+    justify-content: center;
+
+    /* توسيط عمودي */
+    align-items: center;
+
+    /* انتقال سلس */
+    transition: 0.3s;
+
+    /* شكل المؤشر */
+    cursor: pointer;
+
+    /* جعل العنصر دائري */
+    border-radius: 50%;
+
+}
+
+@media(max-width:768px) {
+    .hero .container .social {
+
+        /* توسيط الأيقونات بالموبايل */
+        justify-content: center;
+    }
+}
+
+.hero .container .hero-info .call {
+
+    /* عرض الأزرار بجانب بعضها */
+    display: flex;
+
+    /* محاذاة لليسار */
+    justify-content: start;
+
+    /* مسافة خارجية */
+    margin: 15px;
+
+}
+
+@media(max-width:768px) {
+    .hero .container .hero-info .call {
+
+        /* توسيط الأزرار */
+        justify-content: center;
+    }
+
+}
+
+.hero .container .hero-info .call button {
+
+    /* لون الخلفية */
+    background-color: var(--main-color);
+
+    /* لون النص */
+    color: white;
+
+    /* مسافة داخلية */
+    padding: 10px 20px;
+
+    /* إزالة الحدود */
+    border: none;
+
+    /* تدوير الحواف */
+    border-radius: 5px;
+
+    /* مسافة خارجية */
+    margin: 5px;
+
+    /* انتقال سلس */
+    transition: 0.3s;
+
+}
+
+/* تأثير عند المرور على الزر */
+.hero .container .hero-info .call button:hover {
+
+    /* تكبير الزر */
+    scale: 1.1;
+
+    /* تغيير الخلفية */
+    background-color: #7E1425;
+
+    /* تغيير شكل المؤشر */
+    cursor: pointer;
+}
+
+/* end hero section */
+
+/*start services style */
+
+.services {
+    background-color: black;
+    padding: 50px 0;
+
+
+}
+
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    color: var(--main-color);
+    margin-bottom: 20px;
+    font-family: alamarai;
+}
+
+.section-desc {
+    color: #ccc;
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+
+}
+
+.all-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.all-services .service {
+    background-color: black;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 10px #D5B988;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.all-services .service::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 0;
+    background-color: var(--main-color);
+    transition: 0.5s;
+}
+
+.all-services .service::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 2px;
+    height: 0;
+    background-color: var(--main-color);
+    transition: 0.5s;
+}
+
+.all-services .service:hover::before {
+    height: 100%;
+}
+
+.all-services .service:hover::after {
+    height: 100%;
+}
+
+.all-services .service:hover {
+    scale: 1.03;
+    transform: translatey(-10px);
+}
+
+.all-services .service img {
+    width: 90px;
+    margin-bottom: 15px;
+}
+
+.all-services .service h3 {
+    margin-bottom: 15px;
+    ;
+    color: #D5B988;
+}
+
+.all-services .service p {
+    line-height: 1.5;
+    color: #ccc;
+}
+
+/*end services style */
+
+/* start about us */
+
+.about-us {
+    padding: 50px 0px;
+    background-color: black;
+
+}
+
+.about-us .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+
+@media(max-width:768px) {
+    .about-us .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-info,
+    .about-img {
+        width: 100%;
+    }
+}
+
+
+.about-us h2 {
+    color: var(--main-color);
+    margin-bottom: 20px;
+    font-size: 30px;
+
+    .about-info,
+    .about-img {
+        width: 100%;
+    }
+
+}
+
+
+.about-us p {
+    font-size: 17px;
+    line-height: 1.7;
+    width: 90%;
+    margin-bottom: 20px;
+    color: #ccc;
+    font-family: almarai;
+
+}
+
+.about-us .about-call {
+    /* لون الخلفية */
+    background-color: var(--main-color);
+
+    /* لون النص */
+    color: white;
+
+    /* مسافة داخلية */
+    padding: 10px 20px;
+
+    /* إزالة الحدود */
+    border: none;
+
+    /* تدوير الحواف */
+    border-radius: 5px;
+
+    /* مسافة خارجية */
+    cursor: pointer;
+
+    /* انتقال سلس */
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+@media(max-width:768px) {
+    .about-us .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-info,
+    .about-img {
+        width: 100%;
+    }
+
+    .about-us p {
+        width: 100%;
+    }
+
+    .about-us .about-call {
+        margin-bottom: 25px;
+    }
+}
+
+
+.about-us .about-call::before {
+
+
+
+    /* تغيير شكل المؤشر */
+    cursor: pointer;
+    position: absolute;
+    content: "";
+    width: 0;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-color: #7E1425;
+    transition: 0.3s;
+    z-index: -1;
+
+}
+
+.about-us .about-call::after {
+
+
+
+    /* تغيير شكل المؤشر */
+    cursor: pointer;
+    position: absolute;
+    content: "";
+    width: 0;
+    height: 100%;
+    right: 0;
+    top: 0;
+    background-color: #7E1425;
+    transition: 0.3s;
+    z-index: -1;
+
+
+}
+
+.about-us .about-call:hover::before {
+    width: 50%;
+}
+
+.about-us .about-img {
+    background-color: var(--main-color);
+}
+
+.about-us .about-img img {
+    transform: translate(-10px, -10px);
+}
+
+.about-us .about-call:hover::after {
+    width: 50%;
+}
+
+.about-us .about-img {
+    background-color: var(--main-color);
+}
+
+.about-us .about-img img {
+    transform: translate(-10px, -10px);
+    width: 100%;
+}
+
+@media(max-width:768px) {
+    .about-us .about-img img {
+        transform: translate(0, 0);
+    }
+}
+
+/* end about us */
+
+
+/* start statistcs */
+
+.statistcs {
+    padding: 70px 0;
+    background-color: black;
+    background-image: url(../images/Gemini_Generated_Image_vj2qqqvj2qqqvj2q\ \(1\).png);
+    background-size: cover;
+    position: relative;
+
+}
+
+.statistcs .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.395);
+}
+
+.statistcs .container {
+    display: grid;
+    /* 
+    توزيع البيانات بشكل اعمدة تلقائي نستخدمrepat,autofill للتوزيع بناء المساكجة المتوفرة
+    ونستخم مينماكس يعني اقل شي 250 لكل عمود لتوصل لل 1fr بحيث تعبي الفراقات */
+
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.statistcs .container .stat {
+    background-color: #d5b988a4;
+    color: #7E1425;
+    text-align: center;
+    padding: 20px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 1;
+}
+
+.statistcs .container .stat:hover{
+    scale: 1.05;
+    background-color: #d5b988;
+}
+
+.statistcs .container .stat h3 {
+    font-size: 30px;
+    margin-bottom: 15px;
+
+}
+
+.statistcs .container .stat p {
+    font-size: 30px;
+}
+
+/* end statistcs */
+
+/* start packages */
+.packages {
+    padding: 70px;
+    background-color: black;
+}
+.packages .all-packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px , 1fr));
+    gap: 15px;
+}
+
+.packages .all-packages .package {
+    background-color: var(--main-color);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+    position: relative;
+
+}
+
+.packages .all-packages .package:hover{
+    transform: scale(1.03);
+    box-shadow: 0 0 10px #E8E5DB;
+}
+
+.packages .all-packages .package img {
+    width: 100%;
+}
+
+.packages .all-packages .package .package-title {
+margin-top: 10px;
+margin-bottom: 10px;
+}
+
+.packages .all-packages .package p {
+    color: rgba(0, 0, 0, 0.874);
+    line-height: 1.7;
+    margin-bottom: 15px;
+       padding-left: 15px;
+    padding-right: 15px;
+}
+
+.package-price {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.package-price div :last-child{
+    font-weight: 700;
+    text-decoration: line-through;
+    color: #7E1425;
+}
+
+.package-price :last-child {
+    font-size: 21px;
+    font-weight: 700;
+
+}
+
+.package-details {
+    background-color:var(--main-color); 
+    border-radius: 5px;
+    padding: 10px 10px ;
+    margin-top: 10px;
+    border-radius: 5px;
+    width: 90%;
+    cursor: pointer;
+}
+
+.package-details:hover{
+    background-color: #7e14262d;
+}
+
+/* .category {
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    background-color:#7E1425 ;
+    padding: 2px 8px ;
+    border-radius: 5px;
+
+} */
+
+/* .package-info{
+    display: flex;
+    justify-content: start;
+    padding-left: 15px;
+    align-items: center;
+} */
+
+/* end packages */
